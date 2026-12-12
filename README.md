@@ -158,8 +158,28 @@ spectrum,频谱；光谱
 | 项目作者 · [@shrnbshr](https://github.com/shrnbshr) | 提出产品构想，确定学习流程与视觉方向，实际试用并持续反馈 |
 | AI 协作 · [ChatGPT（OpenAI）](https://chatgpt.com/) | 协助交互设计、代码实现、FSRS 接入、测试与文档撰写 |
 
-感谢 [Open Spaced Repetition](https://github.com/open-spaced-repetition/ts-fsrs)、[Google Material Symbols](https://github.com/google/material-design-icons)、[Lora](https://github.com/cyrealtype/Lora-Cyrillic) 与 [Noto](https://github.com/notofonts/noto-cjk) 等项目。
+## 开源项目与数据来源
 
-原创代码与示例采用 [MIT 许可证](LICENSE)。第三方代码、字体、图标和可选词库各自保留原许可，详见 [THIRD_PARTY.md](THIRD_PARTY.md)。
+感谢以下项目及其贡献者。仓库随附的代码、字体和图标可以在本地直接使用，点击许可名称可查看对应的版权与许可原文。
+
+| 随仓库提供的项目 | 在拾词中的用途 | 许可 |
+| --- | --- | --- |
+| [ts-fsrs 5.2.3](https://github.com/open-spaced-repetition/ts-fsrs) | 根据每次回忆结果更新记忆状态，安排下次复习 | [MIT](dist/vendor/ts-fsrs-LICENSE.txt) |
+| [Google Material Symbols Rounded](https://github.com/google/material-design-icons) | 翻面、撤销、发音和设置等操作图标 | [Apache 2.0](dist/icons/LICENSE.txt) |
+| [Lora](https://github.com/cyrealtype/Lora-Cyrillic) · [Fontsource](https://fontsource.org/fonts/lora) | 卡片上的英文单词，使用 Latin 600 字重 | [SIL OFL 1.1](dist/fonts/lora-license.txt) |
+| [Noto Serif CJK SC](https://github.com/notofonts/noto-cjk) | 中文释义，按词库提取字形并转换为 WOFF2 | [SIL OFL 1.1](dist/fonts/noto-license.txt) |
+
+### 完整版使用的外部资源
+
+公开仓库提供生成脚本，未打包下列词库、录音索引或音频文件。
+
+| 来源 | 用途与处理 | 使用条件 |
+| --- | --- | --- |
+| [exam-data/CETVocabulary](https://github.com/exam-data/CETVocabulary) | 提取单词、英式音标和释义，按星标拆分四级基础词和六级新增词 | [CC BY-NC-SA 4.0](dist/data/cet-license.txt) · 署名、非商业性使用、相同方式共享 |
+| [ECDICT](https://github.com/skywind3000/ECDICT) | 按考试标签和词频筛选考研、雅思、托福及日常词汇 | [MIT](dist/data/ecdict-license.txt) |
+| [英语维基词典贡献者](https://en.wiktionary.org/wiki/Wiktionary:Copyrights) · [Kaikki](https://kaikki.org/dictionary/English/) | 筛选发音元数据，整理口音标签和录音路径 | 整理后的索引按 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) 分享 |
+| [Wikimedia Commons](https://commons.wikimedia.org/) | 提供真人录音，播放时可打开对应文件页 | 每段录音的作者和许可请查阅各自的文件页 |
+
+**许可范围**　[拾词的 MIT 许可证](LICENSE) 适用于原创代码和示例。分发第三方资源时，请按各自条款保留版权、许可和必要的修改说明。详见 [第三方声明](THIRD_PARTY.md)。
 
 [`flashcards`](https://github.com/topics/flashcards) · [`spaced-repetition`](https://github.com/topics/spaced-repetition) · [`fsrs`](https://github.com/topics/fsrs) · [`vocabulary`](https://github.com/topics/vocabulary) · [`english-learning`](https://github.com/topics/english-learning) · [`vanilla-js`](https://github.com/topics/vanilla-js) · [`self-hosted`](https://github.com/topics/self-hosted)
