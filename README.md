@@ -4,16 +4,16 @@
 
 **一款中文界面的极简英语闪卡应用。用左右滑动记录回忆结果，让 FSRS 为每个词安排下一次复习。**
 
-[![License MIT](https://img.shields.io/badge/License-MIT-181818?style=flat-square)](LICENSE)
-[![FSRS 6](https://img.shields.io/badge/FSRS-6-343434?style=flat-square)](dist/review.mjs)
-[![Vanilla JavaScript](https://img.shields.io/badge/Vanilla-JavaScript-505050?style=flat-square)](dist/app.js)
-[![Static site](https://img.shields.io/badge/Static-Zero%20build-696969?style=flat-square)](#快速开始)
+[![License MIT](https://img.shields.io/badge/License-MIT-2ea44f?style=plastic)](LICENSE)
+[![FSRS 6](https://img.shields.io/badge/FSRS-6-357bc1?style=plastic)](dist/review.mjs)
+[![Vanilla JavaScript](https://img.shields.io/badge/Vanilla-JavaScript-e58b17?style=plastic)](dist/app.js)
+[![Static site](https://img.shields.io/badge/Static-Zero%20build-8957cf?style=plastic)](#快速开始)
 
-[操作演示](#操作演示) · [快速开始](#快速开始) · [导入词库](#导入词库) · [复习规则](#复习规则) · [部署](#部署) · [作者与致谢](#作者与致谢)
+[背词体验](#背词体验) · [快速开始](#快速开始) · [导入词库](#导入词库) · [复习规则](#复习规则) · [部署](#部署) · [作者与致谢](#作者与致谢)
 
 </div>
 
-## 操作演示
+## 背词体验
 
 ![翻面与滑卡动画示意：recall 右滑记为记得，focus 左滑记为不记得](docs/images/swipe.svg)
 
