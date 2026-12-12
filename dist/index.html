@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fafafa">
+<meta name="description" content="用滑动卡片学习英语，按记忆情况安排复习。">
+<title>拾词 · Worddeck</title>
+<link rel="icon" type="image/svg+xml" href="icons/stacks.svg">
+<script src="theme.js"></script>
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<header class="top">
+  <div class="top-inner">
+    <a class="brand" href="./" aria-label="拾词首页"><span class="logo"><span class="mi mi-stacks" aria-hidden="true"></span></span><span>拾词</span></a>
+    <div class="top-tools">
+      <label class="theme-picker theme-button">
+        <span class="mi mi-contrast" aria-hidden="true"></span><span class="tool-label">主题</span>
+        <select aria-label="主题" data-appearance>
+          <option value="system">跟随系统</option>
+          <option value="light">浅色</option>
+          <option value="dark">深色</option>
+        </select>
+      </label>
+      <button class="source-button" id="openSources" type="button" aria-label="词库来源"><span class="mi mi-info" aria-hidden="true"></span><span class="tool-label">词库来源</span></button>
+    </div>
+  </div>
+</header>
+<main class="shell">
+  <section id="home" aria-labelledby="homeTitle">
+    <div class="hero">
+      <div class="hero-copy">
+        <p class="hero-label"><span></span> 英语闪卡</p>
+        <h1 id="homeTitle" tabindex="-1">今天背点词<span>。</span></h1>
+        <div class="plan">
+          <div class="plan-row">
+            <span id="dailyCount" role="status">今日新词</span>
+            <label class="plan-menu">每日目标
+              <select id="goal" aria-label="每日新词目标">
+                <option value="5">5 词</option>
+                <option value="10">10 词</option>
+                <option value="20" selected>20 词</option>
+                <option value="30">30 词</option>
+                <option value="50">50 词</option>
+                <option value="80">80 词</option>
+                <option value="100">100 词</option>
+                <option value="custom">自定义</option>
+              </select>
+            </label>
+          </div>
+          <progress id="dailyMeter" aria-label="今日新词进度" max="20" value="0"></progress>
+          <form id="customGoal" hidden>
+            <input id="goalValue" aria-label="自定义每日新词数" type="number" inputmode="numeric" min="1" max="999" step="1" required placeholder="1–999 词">
+            <button class="solid" type="submit">确定</button>
+            <button class="quiet-button" type="button" id="cancelGoal">取消</button>
+          </form>
+          <small id="goalNote">各词库合计 · 到期复习另计</small>
+        </div>
+        <div class="hero-actions">
+          <button class="solid" id="resume" type="button" disabled>开始学习</button>
+          <button id="quickReview" class="quiet-button" type="button" hidden>复习生词</button>
+        </div>
+        <p id="homeStatus" class="hero-context" role="status"></p>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="art-shadow"></div>
+        <div class="art-middle"></div>
+        <div class="art-card"><span>Worddeck</span><strong>recall<span>.</span></strong><small>回想 · 回忆</small></div>
+      </div>
+    </div>
+    <div class="library-head">
+      <div><h2>选择词库</h2><p>到期词优先复习</p></div>
+      <button id="importOpen" class="quiet-button" type="button"><span class="mi mi-add" aria-hidden="true"></span> 导入词库</button>
+    </div>
+    <nav id="decks" aria-label="选择词库"></nav>
+  </section>
+
+  <section class="study" id="study" aria-labelledby="roundName" tabindex="-1" hidden>
+    <div class="focus-bar">
+      <button id="finish" aria-label="结束学习并返回首页" title="返回首页"><span class="mi mi-close"></span></button>
+      <div class="round-meter">
+        <div><span id="roundName"></span><span id="remaining"></span></div>
+        <progress id="roundProgress" aria-label="本轮进度" max="20" value="0"></progress>
+      </div>
+      <button id="focusUndo" aria-label="撤销上次判断" title="撤销"><span class="mi mi-undo"></span></button>
+      <button id="focusSettings" aria-label="学习设置" title="学习设置"><span class="mi mi-tune"></span></button>
+    </div>
+    <div class="card-stack" id="stack">
+      <article id="card" class="card" aria-label="单词卡片">
+        <div class="stamp" aria-hidden="true" id="stamp"></div>
+        <div class="card-center">
+          <h2 class="word" id="word" lang="en"></h2>
+          <div class="pronunciation" id="pronunciation" hidden>
+            <span id="phonetic"></span>
+            <div id="recordings" class="recordings"></div>
+            <div class="recording-note" role="status"><span id="audioStatus"></span> <a id="audioSource" href="#" target="_blank" rel="noopener noreferrer" hidden>录音来源</a></div>
+          </div>
+          <div id="definition" class="definition" hidden></div>
+          <div id="summary" hidden>
+            <p id="roundStats"></p>
+            <p id="roundTime"></p>
+            <p id="roundGoal"></p>
+          </div>
+          <button id="emptyAction" class="empty-action" type="button" hidden></button>
+          <button class="back-home" id="endRound" hidden>结束学习</button>
+        </div>
+        <div class="card-bottom"><span id="cardHint"></span></div>
+      </article>
+    </div>
+    <div class="actions" id="actions">
+      <button id="forgot" class="action forgot" type="button" disabled><span class="mi mi-close" aria-hidden="true"></span> 不记得</button>
+      <button id="flip" class="action flip" type="button" aria-pressed="false" disabled><span class="mi mi-flip" aria-hidden="true"></span> <span id="flipText">翻面</span></button>
+      <button id="known" class="action known" type="button" disabled><span class="mi mi-check" aria-hidden="true"></span> 记得</button>
+    </div>
+    <p class="sr-only" id="announce" role="status"></p>
+  </section>
+</main>
+<footer>
+  <div class="about-line">
+    <div><strong>关于拾词</strong>　作者 <a href="https://github.com/shrnbshr" rel="noopener noreferrer" target="_blank" aria-label="作者 shrnbshr 的 GitHub 主页">@shrnbshr ↗</a></div>
+    <div class="credits"><a href="LICENSE.txt" target="_blank" rel="noopener noreferrer">代码许可 · MIT</a><button type="button" id="credits">资源与致谢</button></div>
+  </div>
+  <span>学习进度和导入的词库保存在当前浏览器</span>
+</footer>
+<dialog id="feedback" aria-labelledby="feedbackTitle">
+  <div class="dialog-heading"><h2 id="feedbackTitle">学习设置</h2><button class="close" type="button" data-close aria-label="关闭"><span class="mi mi-close" aria-hidden="true"></span></button></div>
+  <label class="setting"><span>自动播放真人发音</span><input type="checkbox" id="autoplay" role="switch"></label>
+  <div id="focusOptions">
+    <button id="changeMode" class="quiet-button"></button>
+    <button id="changeOrder" class="quiet-button"></button>
+    <label class="theme-picker quiet-button">
+        <span class="mi mi-contrast" aria-hidden="true"></span><span class="tool-label">主题</span>
+        <select aria-label="主题" data-appearance>
+          <option value="system">跟随系统</option>
+          <option value="light">浅色</option>
+          <option value="dark">深色</option>
+        </select>
+      </label>
+  </div>
+  <label class="setting"><span>滑动震动</span><input type="checkbox" id="haptics" role="switch"></label>
+  <p id="hapticsHint" class="setting-hint"></p>
+  <label class="setting"><span>判断提示音</span><input type="checkbox" id="sound" role="switch"></label>
+  <p class="setting-hint">左右滑与按钮判断时播放不同的轻提示音。</p>
+</dialog>
+<dialog id="sources" aria-labelledby="sourcesTitle">
+  <div class="dialog-heading"><h2 id="sourcesTitle">资源与致谢</h2><button class="close" type="button" data-close aria-label="关闭"><span class="mi mi-close" aria-hidden="true"></span></button></div>
+  <h3>复习算法</h3>
+  <p>使用开源 FSRS-6 按每个词的记忆稳定性安排复习，目标记忆保持率为 90%。短间隔复习到期后优先出现，其余到期词按预计记得的概率从低到高排列。旧进度在补做一次复习后开始估计。</p>
+  <p class="links"><a href="https://github.com/open-spaced-repetition/ts-fsrs" target="_blank" rel="noopener noreferrer">ts-fsrs</a><a href="vendor/ts-fsrs-LICENSE.txt" target="_blank" rel="noopener noreferrer">MIT 许可</a></p>
+  <h3>可选数据源 · 四六级</h3>
+  <p>框架版仅附六个示例词，支持导入自己的词库。以下外部词库和发音索引需另行生成。</p>
+  <p>以全国大学英语四、六级考试委员会编著的 2016 年修订版大纲为依据，使用 CETVocabulary 的数字整理版。未标星的 4,025 词放入四级基础，标星的 1,253 词放入六级新增。备考六级时，两套词库合起来覆盖该数字词表。</p>
+  <p>由 exam-data/CETVocabulary 提取词条、音标和释义并拆分，保留整理版的学习排序。两份词表沿用 CC BY-NC-SA 4.0，仅限非商业使用。</p>
+  <p class="links"><a href="https://cet.neea.edu.cn/html1/folder/16113/1588-1.htm" target="_blank" rel="noopener noreferrer">中国教育考试网大纲</a><a href="https://github.com/exam-data/CETVocabulary" target="_blank" rel="noopener noreferrer">CETVocabulary</a><a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans" target="_blank" rel="noopener noreferrer">CC BY-NC-SA 4.0</a></p>
+  <h3>真人录音与图标</h3>
+  <p>录音索引根据英语维基词典贡献者的数据经 Kaikki 提取、筛选并重排，按 CC BY-SA 4.0 分享。音频由 Wikimedia Commons 提供。播放后可打开录音来源查看作者和许可。英音、美音按录音标签显示。</p>
+  <p class="links"><a href="https://en.wiktionary.org/wiki/Wiktionary:Copyrights" target="_blank" rel="noopener noreferrer">维基词典</a><a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a><a href="https://kaikki.org/dictionary/English/" target="_blank" rel="noopener noreferrer">Kaikki</a><a href="https://commons.wikimedia.org/wiki/Commons:Pronunciation_files_requests" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a><a href="https://github.com/google/material-design-icons" target="_blank" rel="noopener noreferrer">Material Symbols Rounded</a><a href="icons/LICENSE.txt" target="_blank" rel="noopener noreferrer">Apache 2.0</a></p>
+  <h3>字体与界面</h3>
+  <p>英文使用 Lora，中文使用 Noto Serif CJK SC 的精简字集。字体保留 SIL OFL 1.1 许可，Google Material Symbols Rounded 图标沿用 Apache 2.0。MIT 仅适用于拾词的原创代码。</p>
+  <p class="links"><a href="fonts/lora-license.txt" target="_blank" rel="noopener noreferrer">Lora 许可</a><a href="fonts/noto-license.txt" target="_blank" rel="noopener noreferrer">Noto 许可</a></p>
+  <h3>可选数据源 · 其他词库</h3>
+  <p>来自开源英汉词典 ECDICT。考试词库使用该项目的分类标签，日常基础取词频靠前的 1,000 个单词。</p>
+  <p class="links"><a href="https://github.com/skywind3000/ECDICT" target="_blank" rel="noopener noreferrer">ECDICT</a><a href="data/ecdict-license.txt" target="_blank" rel="noopener noreferrer">MIT 许可</a></p>
+</dialog>
+<dialog id="importDialog" aria-labelledby="importTitle">
+  <div class="dialog-heading"><h2 id="importTitle">导入词库</h2><button class="close" type="button" data-close aria-label="关闭"><span class="mi mi-close" aria-hidden="true"></span></button></div>
+  <form id="importForm">
+    <label>词库名称<input id="importName" maxlength="36" required placeholder="例如：电子信息英语"></label>
+    <label>单词和释义<textarea id="importWords" rows="7" required placeholder="circuit,电路&#10;signal,信号"></textarea></label>
+    <p class="field-hint">每行一个单词和释义，用逗号或 Tab 分隔。也可读取 UTF-8 文本文件。</p>
+    <input id="importFile" type="file" accept=".csv,.txt,.tsv,text/plain,text/csv,text/tab-separated-values" aria-label="读取词库文件">
+    <p id="importError" class="error" role="alert"></p>
+    <button class="solid" type="submit">导入并学习</button>
+  </form>
+</dialog>
+</body>
+</html>
