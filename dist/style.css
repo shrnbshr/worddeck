@@ -475,7 +475,7 @@ body.focus { background: var(--bg); position: fixed; inset: 0; }
 #roundGoal { font-size: 15px; color: var(--ink); font-weight: 600; }
 @media(max-width: 380px) { .plan-menu { font-size: 12px; } #dailyCount { font-size: 14px; } }
 
-footer .about-line, footer .credits { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; }
+footer .about-line, footer .credits, footer .authors { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; }
 footer .about-line { border-top: 1px solid var(--line); padding: 16px 0 6px; justify-content: space-between; color: var(--muted); }
 footer strong { color: var(--ink); font-size: 14px; }
 footer a, footer button { display: inline-flex; align-items: center; min-height: 34px; color: inherit; text-decoration: none; background: none; padding: 0; border: 0; }
@@ -483,3 +483,11 @@ footer a:hover, footer button:hover { color: var(--ink); text-decoration: underl
 footer [aria-label] { color: var(--ink); font-weight: 600; }
 footer > span { display: block; line-height: 1.6; }
 @media (max-width: 510px) { footer .about-line { gap: 0; } }
+
+footer .authors { gap: 0 16px; }
+footer .authors > div { white-space: nowrap; }
+@media (max-width: 510px) {
+  footer .authors { column-gap: 12px; }
+  footer .authors strong { width: 100%; margin-bottom: 4px; }
+  footer .authors, footer .credits { font-size: 12px; }
+}

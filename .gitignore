@@ -17,3 +17,4 @@ node_modules/
 private/
 dist/data/*.json
 !dist/data/demo.json
+!examples/signals.csv
