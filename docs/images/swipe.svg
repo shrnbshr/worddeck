@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 354" width="900" height="354" role="img" aria-labelledby="title desc">
+  <title id="title">拾词 · 翻面与滑卡示意</title>
+  <desc id="desc">轻点翻面，先核对 recall 的释义，再右滑表示记得。下一张 focus 左滑表示不记得。</desc>
+  <style>
+    text { font-family: "PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif; text-anchor: middle; }
+    .word { font: bold 58px Georgia,"Times New Roman",serif; fill:#171717 }
+    .phonetic { font: 24px "DejaVu Sans",sans-serif; fill:#606060 }
+    .meaning { font: 30px "Songti SC","Noto Serif CJK SC",serif; fill:#202020 }
+    .label { font-size:28px; font-weight:600 }
+    .hint { font-size:22px; fill:#606060 }
+    .card { transform-origin:450px 163px }
+    .second,.back { opacity:0 }
+    @media (prefers-reduced-motion:no-preference) {
+      .first { animation: right 10s infinite }
+      .second { animation: left 10s infinite }
+      .back { animation: answer 5s infinite }
+      .front { animation: prompt 5s infinite }
+      .yes { animation: remember 10s infinite }
+      .no { animation: again 10s infinite }
+    }
+    @keyframes right {
+      0%,13%,23%,39%,100% { transform:none; opacity:1 }
+      18% { transform:scaleX(.015); opacity:1 }
+      45% { transform:translateX(67px) rotate(5deg); opacity:1 }
+      49% { transform:translateX(109px) rotate(9deg); opacity:0 }
+      50%,97% { transform:scale(.97); opacity:0 }
+    }
+    @keyframes left {
+      0%,47%,100% { transform:scale(.97); opacity:0 }
+      51%,63%,73%,89% { transform:none; opacity:1 }
+      68% { transform:scaleX(.015); opacity:1 }
+      95% { transform:translateX(-67px) rotate(-5deg); opacity:1 }
+      99% { transform:translateX(-109px) rotate(-9deg); opacity:0 }
+    }
+    @keyframes prompt { 0%,35%,100% { opacity:1 } 36%,99% { opacity:0 } }
+    @keyframes answer { 0%,35%,100% { opacity:0 } 36%,99% { opacity:1 } }
+    @keyframes remember { 0%,35%,51%,100% { opacity:0 } 40%,47% { opacity:1 } }
+    @keyframes again { 0%,85%,100% { opacity:0 } 90%,97% { opacity:1 } }
+  </style>
+  <rect width="900" height="354" rx="24" fill="#f6f6f5"/>
+  <g transform="translate(121 153)">
+    <circle class="no" r="85" fill="#f6dfda" opacity="0"/>
+    <path d="M27 -23H-26m19 -19 -19 19 19 19" fill="none" stroke="#965047" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <text class="label" y="45" fill="#844339">不记得</text>
+  </g>
+  <g transform="translate(779 153)">
+    <circle class="yes" r="85" fill="#d9ede5" opacity="0"/>
+    <path d="M-27 -23H26M7 -42l19 19 -19 19" fill="none" stroke="#326553" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <text class="label" y="45" fill="#275545">记得</text>
+  </g>
+  <rect x="274" y="53" width="352" height="240" rx="24" fill="#dededc"/>
+  <rect x="263" y="44" width="374" height="240" rx="24" fill="#ebebea" stroke="#d4d4d2"/>
+  <g class="card second">
+    <rect x="252" y="34" width="396" height="240" rx="24" fill="white" stroke="#d4d4d2"/>
+    <g class="front">
+      <text class="word" x="450" y="153">focus</text>
+      <text class="phonetic" x="450" y="202">/ˈfəʊkəs/</text>
+    </g>
+    <g class="back">
+      <text class="word" x="450" y="140">focus</text>
+      <text class="meaning" x="450" y="203">集中注意力；焦点</text>
+    </g>
+  </g>
+  <g class="card first">
+    <rect x="252" y="34" width="396" height="240" rx="24" fill="white" stroke="#d4d4d2"/>
+    <g class="front">
+      <text class="word" x="450" y="153">recall</text>
+      <text class="phonetic" x="450" y="202">/rɪˈkɔːl/</text>
+    </g>
+    <g class="back">
+      <text class="word" x="450" y="140">recall</text>
+      <text class="meaning" x="450" y="203">回想起；记起</text>
+    </g>
+  </g>
+  <text class="hint" x="450" y="332">轻点翻面，左右滑动</text>
+</svg>
